@@ -1,0 +1,81 @@
+# Copy this file to terraform.tfvars and replace every placeholder.
+# `country_code` must be a lowercase ISO 3166-1 alpha-2 code used by the bot UI.
+
+# GCP project
+project_id  = "your-gcp-project-id"
+environment = "production"
+name_prefix = "phantom-vpn"
+
+# SSH access
+ssh_user             = "your-username"
+ssh_pub_key_path     = "~/.ssh/id_rsa.pub"
+ssh_private_key_path = "~/.ssh/id_rsa"
+
+# Admin IPs allowed to use SSH. Leave empty to disable external SSH access.
+allowed_ssh_cidrs = ["YOUR_IP/32"]
+
+# Bot server
+bot_region       = "us-central1"
+bot_zone         = "us-central1-a"
+bot_machine_type = "e2-small"
+bot_disk_size_gb = 20
+
+# VPN servers
+vpn_regions = {
+  "europe-north2" = {
+    zone         = "europe-north2-a"
+    country_code = "se"
+    machine_type = "e2-small"
+    display_name = "Stockholm 🇸🇪"
+    disk_size_gb = 20
+    subnet_cidr  = "10.0.1.0/24"
+  }
+  "us-west2" = {
+    zone         = "us-west2-a"
+    country_code = "us"
+    machine_type = "e2-small"
+    display_name = "Los Angeles 🇺🇸"
+    disk_size_gb = 20
+    subnet_cidr  = "10.0.2.0/24"
+  }
+  "europe-north1" = {
+    zone         = "europe-north1-a"
+    country_code = "fi"
+    machine_type = "e2-small"
+    display_name = "Hamina 🇫🇮"
+    disk_size_gb = 20
+    subnet_cidr  = "10.0.3.0/24"
+  }
+  "europe-central2" = {
+    zone         = "europe-central2-a"
+    country_code = "pl"
+    machine_type = "e2-small"
+    display_name = "Warsaw 🇵🇱"
+    disk_size_gb = 20
+    subnet_cidr  = "10.0.4.0/24"
+  }
+}
+
+vpn_port = 10443
+
+# Common VM settings
+boot_disk_type = "pd-balanced"
+
+# Telegram bot
+# Set both values to enable automatic provisioning.
+# Leave them empty to create only the infrastructure.
+telegram_bot_token = ""
+telegram_owner_id  = ""
+
+# Optional Yandex Cloud relay
+# Create a service account key and point yandex_sa_key_file to its JSON file.
+relay_enabled      = false
+yandex_cloud_id    = ""
+yandex_folder_id   = ""
+yandex_sa_key_file = "~/.yandex/sa-key.json"
+relay_zone         = "ru-central1-a"
+relay_cores        = 4
+relay_memory       = 8
+relay_disk_size    = 25
+relay_ssh_user     = "phantom"
+relay_sni          = "ya.ru"

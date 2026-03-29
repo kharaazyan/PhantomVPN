@@ -1,0 +1,50 @@
+# Secrets and local runtime files
+*.pem
+*.key
+*.p12
+.env
+.credentials
+.db_credentials
+bot_vpn_key
+servers.json
+
+# Terraform state and local overrides
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+terraform.tfvars
+terraform.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keep lock files versioned for reproducible provider installs
+!.terraform.lock.hcl
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local databases
+*.db
+*.db-wal
+*.db-shm
+
+# Logs
+logs/
+*.log
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
